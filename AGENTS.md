@@ -1,13 +1,14 @@
 # citation-first-research
 
-A research procedure plus the analysis of where it came from. Four markdown files, no code,
-no dependencies.
+A research procedure plus the analysis of where it came from. Five files, zero external
+dependencies.
 
 | File | Role |
 | --- | --- |
 | `SKILL.md` | The working skill. Frontmatter + core procedure (quick lookup default, deep-research and R&D handoffs), loadable as-is by any harness that reads `SKILL.md` folders. |
 | `references/deep-research.md` | Progressive-disclosure protocol loaded for deep research, comparisons, and formal briefs. |
-| `references/rd-dossier.md` | Progressive-disclosure protocol loaded alongside `deep-research.md` for scientific research, R&D feasibility/formulation studies, patent reviews, and print-ready HTML/PDF dossiers. |
+| `references/rd-dossier.md` | Progressive-disclosure protocol loaded alongside `deep-research.md` for 4-wave scientific research, R&D feasibility/formulation studies, patent reviews, and print-ready HTML/PDF dossiers. |
+| `scripts/verify_dossier.py` | Zero-dependency Python auditor that verifies `refs.json` schema, HTML citation cross-references, figure files, limitations sections, and placeholder hygiene. |
 | `abacus-research-pattern.md` | Why the procedure is shaped this way — the four harness mechanisms reverse-engineered from AbacusAI Bot. Read it when you are building your own agent, not when you are answering a question. |
 
 ## When to use it

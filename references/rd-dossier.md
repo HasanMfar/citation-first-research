@@ -2,48 +2,56 @@
 
 Load this reference **alongside** [deep-research.md](deep-research.md) for scientific research, R&D feasibility studies, literature/patent reviews, formulation or materials analysis, or standalone HTML/PDF reports.
 
-The goal is **concise at the top, comprehensive underneath**: an executive can act from page 1, while a bench scientist or engineer can audit every equation, standard, and experiment below.
+The goal is **concise at the top, comprehensive underneath, and machine-verified**: an executive can act from page 1, a bench scientist can audit every equation and experiment below, and the automated auditor guarantees zero broken citations or arithmetic drift.
 
-## 1. Executive Pyramid + Modular Technical Structure
+## 1. The 4-Wave R&D Research Protocol
+
+Execute research in four deliberate waves rather than one broad pass:
+
+1. **Wave 1 — Operating Reality & Market Demand:** Establish the target region's physical environment (climate extremes, water/feedstock quality, infrastructure), named incumbent products/benchmarks, supply-chain constraints, and demand drivers.
+2. **Wave 2 — Primary Technical Core:** Map the patent landscape (ID, assignee/year, mechanism, legal status if verified), peer-reviewed physical/chemical mechanisms, and binding standards/regulations. Verify **both** standard designation codes and exact titles in tool output.
+3. **Wave 3 — Quantitative Design Space & Visuals:** Build a function-by-function candidate material library (choose/reject criteria), a DoE screening matrix with explicit low/high/incumbent controls, **Python-computed** stoichiometry/batch tables (never do mental mass-balance math), and **3–5 reproducible `make_figs.py` figures** (e.g., property curves with target bands, sensitivity/economics model with uncertainty band, effort-vs-defensibility matrix, phased roadmap with gates).
+4. **Wave 4 — Adversarial & Failure-Mode Audit:** Run dedicated counter-queries hunting non-obvious failures: material incompatibilities (crazing, corrosion, elastomer swell), hardware/sensor fouling, biological/health hazards, regulatory bans, and IP blocks.
+
+## 2. Executive Pyramid + Modular Technical Structure
 
 Lead with the decision layer, then include only the technical modules relevant to the question:
 
 1. **Executive Summary**
    - **One-paragraph verdict:** What the system actually is, where the real technical or commercial moat sits, and the single governing constraint.
-   - **Numbered findings (5–8):** Each finding states one concrete mechanism, constraint, or trade-off with its citation.
+   - **Numbered findings (5–8):** Each finding states one concrete mechanism, constraint, or trade-off with its citation (`<sup class="r">[n]</sup>`).
    - **What to do first (action box):** 3–4 ordered moves (bench/measurement before scale-up).
    - **Read before quoting any number (caveats box):** List every model fit, placeholder cost, unverified market estimate, and proxy dataset up front.
 2. **Modular Technical Sections** *(include what applies)*
-   - **Mechanism & First Principles:** Physics, chemistry, or boundary conditions governing performance (not just a list of ingredients).
-   - **Patent & Literature Landscape:** Side-by-side table (`Document / Author & Year | Status (active/expired/withdrawn) | Core Mechanism | Design Lesson`).
+   - **Mechanism & First Principles:** Physics, chemistry, or boundary conditions governing performance.
+   - **Patent & Literature Landscape:** Side-by-side table (`Document / Author & Year | Status | Core Mechanism | Design Lesson`).
    - **Standards, Test Methods & Regulatory Frame:** Test matrix (`Property | Standard/Method | Acceptance Criterion | Why It Matters`) plus binding safety/transport/environmental rules.
-   - **Design Space & DoE Matrix:** Candidate screening points with explicit control arms (low-dose, high-dose, incumbent benchmark) and a reproducible batch/parameter sheet.
-   - **Experimental Roadmap & Pass/Fail Gates:** Bench → validation → pilot phases, each ending in a binary **Gate** that can stop the project cheaply.
+   - **Design Space & DoE Matrix:** Candidate screening points with explicit control arms and a Python-verified batch/parameter sheet.
+   - **Experimental Roadmap & Pass/Fail Gates:** Bench → validation → pilot phases, each ending in a binary **Gate** that stops failing paths cheaply.
    - **Risks & Failure Modes:** Likelihood, impact, and concrete mitigation or test gate.
 3. **What This Draft Does *Not* Establish** *(mandatory)*
    - Enumerate every missing primary document, untested assumption, unmeasured curve, and unverified market/clinical premise.
 4. **Concrete Next Steps**
    - Action table: `ID | Task | Owner | Horizon (days) | Deliverable`.
 5. **Appendices**
-   - **Appendix A — Quality-Flagged References:** Flag every entry as `[P]` Primary (patent, standard, regulation, peer-reviewed paper, manufacturer spec), `[S]` Secondary (review, technical reporting), `[T]` Tertiary (encyclopaedic), or `[M]` Market/Syndicated (scale only, not independently verified).
+   - **Appendix A — Quality-Flagged References:** Flag every entry as `[P]` Primary (patent, standard, regulation, peer-reviewed paper, manufacturer spec), `[S]` Secondary (review, technical reporting), `[T]` Tertiary (encyclopaedic), or `[M]` Market/Syndicated (scale only).
    - **Appendix B — Equations, Units & Model Assumptions:** Document every curve fit, unit conversion, and placeholder parameter.
 
-## 2. R&D Verification Guardrails
+## 3. R&D Verification Guardrails
 
-Apply these checks on top of `SKILL.md` and `deep-research.md` before finalizing:
+- **Standard & Patent ID verification:** Every ASTM, ISO, IEC, UN, USP, or GB/T code and patent number must have **both its exact designation and exact title** verified in tool output. Never guess a standard number or construct `astm.org` / `iso.org` URLs from memory.
+- **Python-verified stoichiometry & math:** Compute `wt-% ↔ vol-% ↔ g/L ↔ density` tables in Python rather than mentally, and show the governing formula (`mass = volume × density × wt-%`).
+- **Proxy-data labeling:** When borrowing measurements from an adjacent domain (e.g., PV-panel soiling applied to windscreens, or *in-vitro* applied *in-vivo*), state the domain mismatch explicitly and use them only as bounds or relative rankings.
 
-- **Standard & Patent ID verification:** Every ASTM, ISO, IEC, UN, USP, or GB/T code and every patent number must have **both its exact designation and its exact title** verified in tool output from this session. Never guess a standard number or construct `astm.org` / `iso.org` URLs from memory.
-- **Arithmetic & Stoichiometry check:** Explicitly verify `wt-% ↔ vol-% ↔ g/L ↔ density` conversions and show the math (`mass = volume × density × wt-%`). Mark any unmeasured liquidus/viscosity fit or placeholder cost as a model estimate.
-- **Proxy-data labeling:** When borrowing measurements from an adjacent domain (e.g., PV-panel dust soiling applied to windscreens, or *in-vitro* data applied *in-vivo*), state the domain mismatch explicitly and use the numbers only as an upper/lower bound or relative ranking.
+## 4. Reproducible Bundle & Automated Gate
 
-## 3. Reproducible Deliverable Bundle (When Generating Standalone Reports)
+When producing a standalone R&D report, output a self-contained folder:
+- `report.html` — Print-ready A4 HTML/CSS dossier (`@page { size: A4; margin: 18mm 17mm; }`, `page-break-after: avoid` on headings, `page-break-inside: avoid` on tables/figures/boxes, `.warn`/`.good`/`.info` callouts, and `[P]/[S]/[T]/[M]` badges).
+- `refs.json` — Structured citation array (`id`, `citation`, `domain` or `url`, `quality_flag`, `verification_status`).
+- `make_figs.py` — Reproducible matplotlib script generating `fig/*.png`, clearly distinguishing measured literature points from fitted curves or illustrative models.
 
-When asked for a formal report, PDF, or reproducible research package, output a self-contained bundle rather than an isolated prose dump:
+**Mandatory automated gate:** Run the skill's zero-dependency auditor and resolve every failure before delivering the dossier:
 
-- `report.html` — Print-ready A4 HTML/CSS dossier.
-- `refs.json` — Structured reference ledger (`id`, `title`, `url`, `date`, `quality_flag` `[P/S/T/M]`, `read_status`).
-- `make_figs.py` *(when plots are needed)* — Reproducible script generating `fig/*.png`, clearly distinguishing measured literature points from fitted curves or illustrative models.
-
-**Print-ready HTML/CSS conventions:**
-- Set `@page { size: A4; margin: 18mm 17mm; }`, `page-break-after: avoid` on headings, and `page-break-inside: avoid` on tables/figures/callout boxes.
-- Use distinct callout boxes (`.warn` for caveats/traps, `.good` for action plans, `.info` for design consequences) and color-coded `[P]` / `[S]` / `[T]` / `[M]` badges in Appendix A so a reviewer can audit source quality at a glance.
+```bash
+python scripts/verify_dossier.py <dossier_dir>
+```

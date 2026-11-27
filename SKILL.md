@@ -20,7 +20,7 @@ Prevent confident wrong answers built from memory, stale blog posts, or invented
 
 - **Quick lookup (default):** Run **2–4** targeted searches in parallel, open **1–3** primary sources to verify dates and exact wording, and answer concisely (conclusion first, inline links, explicit gaps). Skip heavy tables unless asked.
 - **Deep research / comparison:** Load [references/deep-research.md](references/deep-research.md) for multi-route search, evidence ledgers, comparison rules, adversarial checks, and the structured report template.
-- **Scientific / R&D dossier** (literature or patent reviews, formulation/materials studies, experimental plans, or standalone HTML/PDF reports): Load **both** [references/deep-research.md](references/deep-research.md) and [references/rd-dossier.md](references/rd-dossier.md) for the Executive Pyramid structure, standard/stoichiometry verification guardrails, and reproducible deliverable layout.
+- **Scientific / R&D dossier** (literature or patent reviews, formulation/materials studies, experimental plans, or standalone HTML/PDF reports): Load **both** [references/deep-research.md](references/deep-research.md) and [references/rd-dossier.md](references/rd-dossier.md) for the 4-wave R&D protocol, Python-verified stoichiometry, reproducible figures, and the mandatory `scripts/verify_dossier.py` audit gate.
 
 ## The ladder: Search → Fetch → Browser
 
