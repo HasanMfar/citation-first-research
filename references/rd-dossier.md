@@ -6,12 +6,22 @@ The goal is **concise at the top, comprehensive underneath, and machine-verified
 
 ## 1. The 4-Wave R&D Research Protocol
 
-Execute research in four deliberate waves rather than one broad pass:
+Execute research in four deliberate waves rather than one broad pass. If the topic matches a specialized domain, also load the matching overlay from `references/domains/` (`chemistry-formulation.md`, `biomed-clinical.md`, or `software-systems.md`):
 
 1. **Wave 1 — Operating Reality & Market Demand:** Establish the target region's physical environment (climate extremes, water/feedstock quality, infrastructure), named incumbent products/benchmarks, supply-chain constraints, and demand drivers.
 2. **Wave 2 — Primary Technical Core:** Map the patent landscape (ID, assignee/year, mechanism, legal status if verified), peer-reviewed physical/chemical mechanisms, and binding standards/regulations. Verify **both** standard designation codes and exact titles in tool output.
-3. **Wave 3 — Quantitative Design Space & Visuals:** Build a function-by-function candidate material library (choose/reject criteria), a DoE screening matrix with explicit low/high/incumbent controls, **Python-computed** stoichiometry/batch tables (never do mental mass-balance math), and **3–5 reproducible `make_figs.py` figures** (e.g., property curves with target bands, sensitivity/economics model with uncertainty band, effort-vs-defensibility matrix, phased roadmap with gates).
+3. **Wave 3 — Quantitative Design Space & Visuals:** Build a function-by-function candidate material library (choose/reject criteria), a DoE screening matrix with explicit low/high/incumbent controls, **Python-computed** stoichiometry/batch tables (`python scripts/calc_batch.py <recipe.json> --html` for formulation/wet-lab work), and **3–5 reproducible `make_figs.py` figures** (e.g., property curves with target bands, sensitivity/economics model with uncertainty band, effort-vs-defensibility matrix, phased roadmap with gates).
 4. **Wave 4 — Adversarial & Failure-Mode Audit:** Run dedicated counter-queries hunting non-obvious failures: material incompatibilities (crazing, corrosion, elastomer swell), hardware/sensor fouling, biological/health hazards, regulatory bans, and IP blocks.
+
+### Parallel 3-Agent Wave Fan-Out (For Exhaustive Dossiers)
+
+When the platform supports sub-agents, run Waves 1, 2, and 4 in parallel to keep the main context clean and reach 60+ verified sources without context rot:
+
+- **Agent A (Wave 1):** Local market, named incumbents, pricing/supply-chain realities, and operating environment.
+- **Agent B (Wave 2):** Primary patents, peer-reviewed mechanisms, and verified standard designations + exact titles.
+- **Agent C (Wave 4):** Adversarial counter-evidence, incompatibilities, health/sensor hazards, and regulatory/IP blocks.
+
+Each sub-agent returns **only** a structured evidence ledger (`refs` + key facts + gaps)—never browsing transcripts. The main agent synthesizes Wave 3 (`calc_batch.py`, `make_figs.py`) and writes the final dossier.
 
 ## 2. Executive Pyramid + Modular Technical Structure
 
@@ -46,13 +56,14 @@ Lead with the decision layer, then include only the technical modules relevant t
 ## 4. Reproducible Bundle & Automated Gate
 
 When producing a standalone R&D report, output a self-contained folder:
-- `report.html` — Print-ready A4 HTML/CSS dossier (`@page { size: A4; margin: 18mm 17mm; }`, `page-break-after: avoid` on headings, `page-break-inside: avoid` on tables/figures/boxes, `.warn`/`.good`/`.info` callouts, and `[P]/[S]/[T]/[M]` badges).
-- `refs.json` — Structured citation array (`id`, `citation`, `domain` or `url`, `quality_flag`, `verification_status`).
+- `report.html` — Print-ready A4 HTML/CSS dossier. Reuse `assets/report_base.css` (link it or inline via `build_dossier.py --standalone`) rather than rewriting CSS boilerplate from scratch.
+- `refs.json` — Structured citation array (`id`, `citation`, `domain` or `url`, `doi` optional, `quality_flag`, `verification_status`).
 - `make_figs.py` — Reproducible matplotlib script generating `fig/*.png`, clearly distinguishing measured literature points from fitted curves or illustrative models.
-- **Modular assembly for exhaustive dossiers:** When building a comprehensive multi-section dossier (10+ sections, 3–6 figures, detailed material/patent libraries), avoid compressing the entire report into a single `write_file` call; assemble `report.html` modularly (section-by-section appends or a Python builder script that injects Python-verified batch tables and `refs.json` entries directly into the HTML template) before running the audit gate.
+- **Modular assembly for exhaustive dossiers:** When building a comprehensive multi-section dossier (10+ sections, 3–6 figures, detailed material/patent libraries), avoid compressing the entire report into a single `write_file` call; assemble `report.html` modularly (section-by-section appends or a Python builder script) and use `scripts/build_dossier.py` to auto-generate `references.bib`, inject Appendix A (`<!-- AUTO_REFS_START -->...<!-- AUTO_REFS_END -->`), build `report_standalone.html`, and export `report.pdf`.
 
-**Mandatory automated gate:** Run the skill's zero-dependency auditor and resolve every failure before delivering the dossier:
+**Mandatory automated gate:** Run the skill's zero-dependency auditor (add `--check-links` to verify DOIs via Crossref and direct URLs online) and resolve every failure before delivering the dossier:
 
 ```bash
-python scripts/verify_dossier.py <dossier_dir>
+python scripts/build_dossier.py <dossier_dir> --render-refs --standalone --pdf
+python scripts/verify_dossier.py <dossier_dir> --check-links
 ```

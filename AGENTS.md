@@ -1,15 +1,19 @@
 # citation-first-research
 
-A research procedure plus the analysis of where it came from. Five files, zero external
-dependencies.
+A research procedure plus the analysis of where it came from. Zero external dependencies.
 
 | File | Role |
 | --- | --- |
 | `SKILL.md` | The working skill. Frontmatter + core procedure (quick lookup default, deep-research and R&D handoffs), loadable as-is by any harness that reads `SKILL.md` folders. |
 | `references/deep-research.md` | Progressive-disclosure protocol loaded for deep research, comparisons, and formal briefs. |
-| `references/rd-dossier.md` | Progressive-disclosure protocol loaded alongside `deep-research.md` for 4-wave scientific research, R&D feasibility/formulation studies, patent reviews, and print-ready HTML/PDF dossiers. |
-| `scripts/verify_dossier.py` | Zero-dependency Python auditor that verifies `refs.json` schema, HTML citation cross-references, figure files, limitations sections, and placeholder hygiene. |
-| `abacus-research-pattern.md` | Why the procedure is shaped this way — the four harness mechanisms reverse-engineered from AbacusAI Bot. Read it when you are building your own agent, not when you are answering a question. |
+| `references/rd-dossier.md` | Progressive-disclosure protocol loaded alongside `deep-research.md` for 4-wave scientific research, parallel fan-out, R&D feasibility/formulation studies, patent reviews, and print-ready HTML/PDF dossiers. |
+| `references/domains/*.md` | Optional domain overlays (`chemistry-formulation.md`, `biomed-clinical.md`, `software-systems.md`) loaded on demand. |
+| `assets/report_base.css` | Reusable print-ready A4 stylesheet for standalone R&D dossiers. |
+| `scripts/verify_dossier.py` | Zero-dependency Python auditor (`--check-links` optional) verifying `refs.json`, DOIs via Crossref, URLs, HTML citations, figures, limitations, and hygiene. |
+| `scripts/build_dossier.py` | Zero-dependency builder exporting `references.bib`, injecting Appendix A, building `report_standalone.html`, and rendering `report.pdf`. |
+| `scripts/calc_batch.py` | Zero-dependency stoichiometry & mass-balance calculator for formulation/wet-lab DoE batch sheets. |
+| `evals/prompts.md` | 3-prompt regression eval suite and binary pass/fail rubric. |
+| `abacus-research-pattern.md` | Why the procedure is shaped this way — the four harness mechanisms reverse-engineered from AbacusAI Bot. |
 
 ## When to use it
 
