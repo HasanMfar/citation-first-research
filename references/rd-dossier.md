@@ -49,6 +49,7 @@ When producing a standalone R&D report, output a self-contained folder:
 - `report.html` — Print-ready A4 HTML/CSS dossier (`@page { size: A4; margin: 18mm 17mm; }`, `page-break-after: avoid` on headings, `page-break-inside: avoid` on tables/figures/boxes, `.warn`/`.good`/`.info` callouts, and `[P]/[S]/[T]/[M]` badges).
 - `refs.json` — Structured citation array (`id`, `citation`, `domain` or `url`, `quality_flag`, `verification_status`).
 - `make_figs.py` — Reproducible matplotlib script generating `fig/*.png`, clearly distinguishing measured literature points from fitted curves or illustrative models.
+- **Modular assembly for exhaustive dossiers:** When building a comprehensive multi-section dossier (10+ sections, 3–6 figures, detailed material/patent libraries), avoid compressing the entire report into a single `write_file` call; assemble `report.html` modularly (section-by-section appends or a Python builder script that injects Python-verified batch tables and `refs.json` entries directly into the HTML template) before running the audit gate.
 
 **Mandatory automated gate:** Run the skill's zero-dependency auditor and resolve every failure before delivering the dossier:
 
